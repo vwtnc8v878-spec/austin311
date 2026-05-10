@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ATX 311 Results Agent</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Austin 311 results intelligence</p>
+          <h1>Use the service Austin already has. Make it smarter.</h1>
+          <p class="lede">
+            This agent reads Austin's official 311 result history, finds pressure points, and turns public data into resident-facing prevention and city operations playbooks.
+          </p>
+          <div class="hero-actions">
+            <button id="refresh" class="primary">Refresh city data</button>
+            <a class="secondary" href="#results">View results</a>
+          </div>
+        </div>
+        <div class="source-panel" aria-label="Austin 311 data source">
+          <span class="label">Official source</span>
+          <strong>Austin 311 Public Data</strong>
+          <p>City of Austin, Texas on data.austintexas.gov. Public domain records, refreshed daily, starting in 2014.</p>
+          <a href="https://data.austintexas.gov/Utilities-and-City-Services/Austin-311-Public-Data/xwdj-i9he/about_data">Open dataset</a>
+        </div>
+      </section>
+
+      <section class="dashboard" id="results">
+        <div class="section-heading">
+          <p class="eyebrow">Since January 1, 2025</p>
+          <h2>What the existing 311 service is telling us</h2>
+        </div>
+        <div class="metric-grid">
+          <article>
+            <span class="label">Total records</span>
+            <strong id="total">--</strong>
+          </article>
+          <article>
+            <span class="label">Duplicate rate</span>
+            <strong id="duplicate-rate">--</strong>
+          </article>
+          <article>
+            <span class="label">Open / active rate</span>
+            <strong id="open-rate">--</strong>
+          </article>
+          <article>
+            <span class="label">Phone share</span>
+            <strong id="phone-share">--</strong>
+          </article>
+          <article>
+            <span class="label">Data mode</span>
+            <strong id="data-mode">--</strong>
+          </article>
+          <article>
+            <span class="label">AI mode</span>
+            <strong id="ai-mode">--</strong>
+          </article>
+        </div>
+
+        <section class="workspace">
+          <aside class="agent-panel">
+            <div class="section-heading compact">
+              <p class="eyebrow">Results agent</p>
+              <h2>Pick the public-service lens</h2>
+            </div>
+            <label>
+              Focus
+              <select id="focus">
+                <option value="duplicate prevention">Duplicate prevention</option>
+                <option value="council district hotspots">Council district hotspots</option>
+                <option value="resident self-service">Resident self-service</option>
+                <option value="department backlog">Department backlog</option>
+              </select>
+            </label>
+            <button id="analyze" class="primary wide">Generate results brief</button>
+            <p class="fine-print">No fake submissions. The agent operates on observed Austin 311 service results.</p>
+          </aside>
+
+          <section class="results">
+            <div class="grid">
+              <article class="card span-two">
+                <h3>Where AI works</h3>
+                <div class="ai-flow">
+                  <div>
+                    <strong>1. Live data tools</strong>
+                    <p>Always on. The server queries Austin 311 records, aggregates demand, detects rising signals, checks repeat locations, and searches resident matches.</p>
+                  </div>
+                  <div>
+                    <strong>2. AI planning</strong>
+                    <p>Turns on when `OPENAI_API_KEY` is set. The model receives only the live dashboard JSON and returns a structured city/resident action brief.</p>
+                  </div>
+                  <div>
+                    <strong>3. Human-facing outputs</strong>
+                    <p>The app shows the model's recommended interventions, resident language, public-facing responses, city operations steps, and business-ready service ideas.</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card span-two">
+                <div class="card-title">
+                  <h3>Agent brief</h3>
+                  <button id="copy-brief" title="Copy brief">Copy</button>
+                </div>
+                <p id="headline" class="headline">Loading city results...</p>
+                <ol id="findings" class="trace"></ol>
+              </article>
+
+              <article class="card span-two">
+                <div class="card-title public-track-title">
+                  <div>
+                    <p class="eyebrow">Public track</p>
+                    <h3>Generate a resident-facing response pack</h3>
+                  </div>
+                  <button id="copy-public-response" title="Copy public response">Copy</button>
+                </div>
+                <div class="public-track">
+                  <div class="public-form">
+                    <label>
+                      Issue
+                      <input id="public-issue" value="parking violation" placeholder="parking violation" />
+                    </label>
+                    <label>
+                      Location
+                      <input id="public-location" value="705 COLORADO ST" placeholder="705 COLORADO ST" />
+                    </label>
+                    <button id="generate-public-response" class="primary wide">Generate public response</button>
+                    <p class="fine-print">
+                      This checks live Austin 311 records, makes a file/follow/wait call, and asks the model for resident, hotline, and public-facing language.
+                    </p>
+                  </div>
+
+                  <div class="public-results">
+                    <div class="public-meta">
+                      <span id="public-decision" class="pill">Decision pending</span>
+                      <span id="public-ai-status" class="pill muted">AI standby</span>
+                    </div>
+                    <p id="public-headline" class="headline">Use the sample request or enter a different issue and location.</p>
+                    <div class="public-copy-grid">
+                      <article class="copy-card">
+                        <strong>Resident update</strong>
+                        <p id="resident-update">The app will turn public Austin 311 history into plain-language guidance.</p>
+                      </article>
+                      <article class="copy-card">
+                        <strong>Hotline script</strong>
+                        <p id="hotline-script">A concise answer for call-center or community staff will appear here.</p>
+                      </article>
+                      <article class="copy-card span-two">
+                        <strong>Public post</strong>
+                        <p id="public-post">A short public-facing update for a website, social post, or district note will appear here.</p>
+                      </article>
+                      <article class="copy-card span-two">
+                        <strong>City brief</strong>
+                        <p id="city-brief">The city-facing action summary will appear here.</p>
+                      </article>
+                    </div>
+                    <div class="public-footer">
+                      <div class="public-next">
+                        <strong>Next steps</strong>
+                        <ul id="public-next-steps" class="plain-list"></ul>
+                      </div>
+                      <div class="public-next">
+                        <strong>Confidence note</strong>
+                        <p id="public-confidence" class="fine-print">The response pack stays anchored to public records and the current dashboard.</p>
+                      </div>
+                    </div>
+                    <div class="public-matches">
+                      <div class="card-title compact-title">
+                        <h3>Matching public records</h3>
+                      </div>
+                      <div id="public-matches" class="records"></div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card span-two">
+                <h3>Agent trace</h3>
+                <ol id="agent-trace" class="trace"></ol>
+              </article>
+
+              <article class="card">
+                <h3>Rising signals</h3>
+                <div id="anomalies" class="stack"></div>
+              </article>
+
+              <article class="card">
+                <h3>Repeat locations</h3>
+                <div id="repeat-locations" class="stack"></div>
+              </article>
+
+              <article class="card">
+                <h3>Top request types</h3>
+                <div id="top-types" class="bars"></div>
+              </article>
+
+              <article class="card">
+                <h3>Status mix</h3>
+                <div id="statuses" class="stack"></div>
+              </article>
+
+              <article class="card">
+                <h3>Intake channels</h3>
+                <div id="methods" class="bars"></div>
+              </article>
+
+              <article class="card">
+                <h3>Council districts</h3>
+                <div id="districts" class="bars"></div>
+              </article>
+
+              <article class="card">
+                <h3>Open backlog by type</h3>
+                <div id="open-by-type" class="bars"></div>
+              </article>
+
+              <article class="card span-two">
+                <h3>Recent public records</h3>
+                <div id="recent" class="records"></div>
+              </article>
+
+              <article class="card span-two">
+                <h3>Multi-agent operating model</h3>
+                <div id="multi-agent" class="agent-team"></div>
+              </article>
+
+              <article class="card span-two">
+                <h3>Business wedge</h3>
+                <ul id="business-model" class="plain-list"></ul>
+              </article>
+
+              <article class="card span-two">
+                <h3>Data sources</h3>
+                <div class="source-grid">
+                  <div>
+                    <strong>Austin 311 Public Data</strong>
+                    <p>Official City of Austin service request results from Socrata dataset <code>xwdj-i9he</code>, refreshed daily.</p>
+                    <a href="https://data.austintexas.gov/Utilities-and-City-Services/Austin-311-Public-Data/xwdj-i9he/about_data">View dataset</a>
+                  </div>
+                  <div>
+                    <strong>Austin 311 Open Data API</strong>
+                    <p>The backend queries live JSON records and SoQL aggregates for request types, statuses, channels, districts, and recent records.</p>
+                    <a href="https://data.austintexas.gov/resource/xwdj-i9he.json">View API endpoint</a>
+                  </div>
+                  <div>
+                    <strong>Austin 311 service context</strong>
+                    <p>Public Austin 311 and Open311 references help frame how the service operates and how public records should be interpreted.</p>
+                    <a href="https://311.austintexas.gov/open311/docs">View Open311 docs</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card span-two">
+                <h3>Thanks</h3>
+                <div class="source-grid thanks-grid">
+                  <div>
+                    <strong>AITX Community</strong>
+                    <p>Thank you for bringing together Texas AI builders and making space for civic technology to get built in public.</p>
+                    <a href="https://luma.com/aitx-codex-hackathon">Event page</a>
+                  </div>
+                  <div>
+                    <strong>Codex</strong>
+                    <p>Thank you for supporting the hackathon and giving builders a fast way to turn real ideas into working software.</p>
+                    <a href="https://openai.com/codex/">Learn more</a>
+                  </div>
+                  <div>
+                    <strong>Antler</strong>
+                    <p>Thank you for powering the Hack Fair and supporting founders from day zero through the earliest stages of company-building.</p>
+                    <a href="https://www.antler.co/location/us">Learn more</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

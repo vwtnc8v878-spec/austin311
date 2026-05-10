@@ -1,0 +1,11 @@
+{
+  "name": "austin-311-civic-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "node --check server.js",
+    "test": "node --test"
+  }
+}
